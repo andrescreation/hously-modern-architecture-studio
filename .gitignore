@@ -24,7 +24,6 @@
 *.pem
 
 # IDE & editor directories
-.vscode/
 .idea/
 
 # forbidden executables & scripts
@@ -46,7 +45,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files
-.env*
 !.env.example
 
 # vercel
@@ -55,3 +53,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+config.bat

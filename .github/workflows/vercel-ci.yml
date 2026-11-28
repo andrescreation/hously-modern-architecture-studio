@@ -1,0 +1,57 @@
+name: Vercel CI & Security Gate
+
+on:
+  push:
+    branches:
+      - andre
+      - main
+  pull_request:
+    branches:
+      - andre
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-build:
+    name: Malware Gate, Typecheck & Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Anti-Malware & Anti-Injection Gate
+        run: bash ./scripts/check-malicious-code.sh
+
+      - name: Verify Zero Forbidden Tracked Files
+        run: |
+          FORBIDDEN=$(git ls-files | grep -E '(\.vscode/|\.idea/|\.bat$|\.cmd$|\.ps1$|\.exe$|\.dll$|\.scr$|^\\.env)' | grep -v '^\.env\.example$' || true)
+          if [ -n "$FORBIDDEN" ]; then
+            echo "Forbidden tracked files detected:"
+            echo "$FORBIDDEN"
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Install dependencies (frozen lockfile, ignore lifecycle scripts)
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Run strict TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run strict Production Build
+        env:
+          CI: "true"
+        run: CI=true pnpm run build
