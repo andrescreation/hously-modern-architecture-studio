@@ -1,15 +1,14 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
-
 export const metadata: Metadata = {
-  title: "Hously — Modern Architecture Experience",
+  title: "Hously — Modern Architecture Studio by Andre",
   description:
-    "We design spaces that elevate living. A refined architectural experience where form, light, and intention meet.",
+    "Founded by Principal Architect Andre. We design spaces that elevate living — a refined architectural experience where form, light, and intention meet.",
+  authors: [{ name: "Andre", url: "mailto:andrescreation1@gmail.com" }],
+  creator: "Andre",
   icons: {
     icon: [
       {

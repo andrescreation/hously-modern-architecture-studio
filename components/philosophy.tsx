@@ -74,8 +74,7 @@ export function Philosophy() {
           {/* Right column - Description and Philosophy items */}
           <div className="space-y-6 lg:pt-48">
             <p className="text-muted-foreground text-lg leading-relaxed max-w-md mb-12">
-              Architecture is more than structure — it's how we experience the world. We create spaces that nurture the
-              human spirit.
+              Led by Principal Architect & Founder <span className="text-foreground font-medium">Andre</span>, we view architecture as more than structure — it's how we experience the world. We create spaces that nurture the human spirit.
             </p>
 
             {philosophyItems.map((item, index) => (
