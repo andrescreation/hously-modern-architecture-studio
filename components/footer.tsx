@@ -49,8 +49,8 @@ export function Footer() {
             <h4 className="text-sm font-medium mb-4">Connect</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
-                <a href="mailto:hello@hously.com" className="hover:text-foreground transition-colors">
-                  hello@hously.com
+                <a href="mailto:andrescreation1@gmail.com" className="hover:text-foreground transition-colors">
+                  andrescreation1@gmail.com
                 </a>
               </li>
               <li>
@@ -74,7 +74,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>© 2025 Hously. All rights reserved.</p>
+          <p>© 2025 Hously — Founded & Designed by Andre. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="#" className="hover:text-foreground transition-colors">
               Privacy
