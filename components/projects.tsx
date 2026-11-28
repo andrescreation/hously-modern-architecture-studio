@@ -90,7 +90,12 @@ export function Projects() {
               onMouseEnter={() => setHoveredId(project.id)}
               onMouseLeave={() => setHoveredId(null)}
             >
-              <div ref={(el) => (imageRefs.current[index] = el)} className="relative overflow-hidden aspect-[4/3] mb-6">
+              <div
+                ref={(el) => {
+                  imageRefs.current[index] = el
+                }}
+                className="relative overflow-hidden aspect-[4/3] mb-6"
+              >
                 <img
                   src={project.image || "/placeholder.svg"}
                   alt={project.title}
